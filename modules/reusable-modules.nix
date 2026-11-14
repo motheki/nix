@@ -5,7 +5,6 @@
       agent-search = den.aspects.features.agent-search.homeManager;
       coding-agents = den.aspects.features.coding-agents.homeManager;
       code-review = den.aspects.features.code-review.homeManager;
-      hunk = ./_modules/home-manager/hunk.nix;
     };
   };
 }

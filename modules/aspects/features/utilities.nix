@@ -27,7 +27,6 @@
       rm-improved
       rustscan
       scc
-      iina
       webtorrent_desktop
       sd
       vulnix

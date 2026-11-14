@@ -7,7 +7,9 @@
         "vorssaint"
         "chatgpt"
         "macparakeet"
+        "iina"
         "orbstack"
+        "discord@canary"
         "zen"
         "expo-orbit"
         "paper-design"
@@ -21,14 +23,11 @@
         "hunk"
       ];
     };
-    homeManager = {pkgs, ...}: {
+    homeManager = _: {
       targets.darwin.copyApps = {
         enable = true;
         directory = "Applications/home-manager";
       };
-      # Vesktop owns its settings. programs.discord would also manage the
-      # unrelated Discord settings.json in macOS-protected application data.
-      home.packages = [pkgs.vesktop];
     };
   };
 }

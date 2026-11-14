@@ -6,14 +6,18 @@ _: {
       enableGlobalCompInit = false;
       promptInit = "";
     };
-    homeManager = _: {
+    homeManager = {lib, ...}: let
+      # Restore Rex's server-matched CLI after Darwin/Homebrew PATH setup.
+      # Keep this runtime-only: an unset REX_BIN_DIR must not enter sessionPath.
+      rexPathInit = ''
+        if [ -n "''${REX_BIN_DIR:-}" ]; then
+          export PATH="$REX_BIN_DIR:$PATH"
+        fi
+      '';
+    in {
       programs = {
         carapace.enable = true;
         starship.enable = true;
-        vivid = {
-          enable = true;
-          activeTheme = "rose-pine-dawn";
-        };
         zoxide.enable = true;
 
         # Direnv owns project activation. Keep mise available for explicit use
@@ -29,9 +33,11 @@ _: {
         bash = {
           enable = true;
           enableVteIntegration = false;
+          initExtra = lib.mkAfter rexPathInit;
         };
         zsh = {
           enable = true;
+          initContent = lib.mkAfter rexPathInit;
           defaultKeymap = "viins";
           enableCompletion = true;
           # Apple and Nix zsh must not invalidate each other's completion dump.
@@ -52,10 +58,20 @@ _: {
         fish = {
           enable = true;
           generateCompletions = true;
-          interactiveShellInit = "set -g fish_greeting";
+          interactiveShellInit = lib.mkAfter ''
+            set -g fish_greeting
+            if set -q REX_BIN_DIR; and test -n "$REX_BIN_DIR"
+              fish_add_path --path --prepend --move "$REX_BIN_DIR"
+            end
+          '';
         };
         nushell = {
           enable = true;
+          extraConfig = lib.mkAfter ''
+            if ($env.REX_BIN_DIR? | default "" | is-not-empty) {
+              $env.PATH = ($env.PATH | prepend $env.REX_BIN_DIR | uniq)
+            }
+          '';
           #plugins = with pkgs; [
           #  nushellPlugins.query
           #  nushellPlugins.skim

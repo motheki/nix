@@ -79,3 +79,29 @@ nix flake check --no-pure-eval --no-build
 The last command evaluates the workstation, shell, package, and check outputs
 without building them. Use `nix flake check --no-pure-eval` to build and run the
 checks as well.
+
+## Agent tooling troubleshooting
+
+Homebrew supplies Codex; Home Manager enables its configuration module with
+`package = null` and `mutableSettings = true`. Activation merges declared MCP
+settings into the writable Codex config while preserving app-managed settings.
+Declaring `enableMcpIntegration` alone does not enable the module.
+
+Codex launches FFF through `${home.profileDirectory}/bin/fff-mcp`, which follows
+the active Home Manager profile. A literal `/nix/store/.../bin/fff-mcp` copied
+into mutable settings can become invalid after that generation is removed.
+For a startup error reporting `No such file or directory`, compare
+`codex mcp get fff` with `command -v fff-mcp`, then apply this configuration and
+start a new Codex session. The shared, immutable MCP config retains its store
+reference.
+
+Resend's `requires OAuth reauthentication` error needs `codex mcp login resend`.
+Complete the provider's sign-in, then start a new Codex session. For a remote
+session, `codex mcp login resend --no-browser` accepts the callback URL even if
+the localhost callback page cannot load. Treat that URL as a credential and
+use the client's secure input facility. Authentication stays outside Nix.
+
+T3's `The browser is not producing screenshot frames` error concerns preview
+capture. Show or restore the T3 Code window as the error requests, then retry.
+If the tab remains stuck, open a fresh preview tab and verify a screenshot
+before continuing. A successful page load alone does not verify capture.

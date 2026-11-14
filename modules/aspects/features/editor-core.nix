@@ -129,14 +129,6 @@
         trouble.enable = true;
         jj.enable = true;
       };
-      colorschemes.rose-pine = {
-        enable = true;
-        settings = {
-          styles = {
-            transparency = true;
-          };
-        };
-      };
     };
   };
 }
