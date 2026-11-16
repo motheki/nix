@@ -19,15 +19,9 @@ _: {
         carapace.enable = true;
         starship.enable = true;
         zoxide.enable = true;
-
-        # Direnv owns project activation. Keep mise available for explicit use
-        # without a second runtime-selection prompt hook.
-        mise = {
+        vivid = {
           enable = true;
-          enableZshIntegration = false;
-          enableBashIntegration = false;
-          enableFishIntegration = false;
-          enableNushellIntegration = false;
+          activeTheme = "rose-pine-moon";
         };
 
         bash = {
@@ -86,7 +80,6 @@ _: {
 
         nix-your-shell = {
           enable = true;
-          nix-output-monitor.enable = true;
         };
         nix-search-tv = {
           enable = true;

@@ -2,7 +2,7 @@
 {
   den.aspects.features.linux-builder.darwin.nix = {
     linux-builder = {
-      enable = true;
+      enable = false;
       systems = ["aarch64-linux"];
       ephemeral = false;
     };

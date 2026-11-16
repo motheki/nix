@@ -62,6 +62,15 @@
         expandtab = true;
         undofile = true;
       };
+      colorschemes.rose-pine = {
+        enable = true;
+        settings = {
+          styles = {
+            transparency = true;
+          };
+          extend_background_behind_borders = true;
+        };
+      };
       plugins = {
         mini = {
           enable = true;
@@ -121,7 +130,6 @@
           enable = true;
           folding.enable = false;
           settings = {
-            # Grammars are installed declaratively, not mutated at runtime.
             autoInstall = true;
             highlight.enable = true;
           };

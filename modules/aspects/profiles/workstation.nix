@@ -6,7 +6,6 @@
       command-line
       development
       fonts
-      llm-tools
       media
       shell
       utilities

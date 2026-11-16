@@ -3,7 +3,7 @@
 
   inputs = {
     brew-src = {
-      url = "github:Homebrew/brew/7.0.10";
+      url = "github:Homebrew/brew/main";
       flake = false;
     };
     darwin = {
@@ -12,7 +12,7 @@
     };
     den.url = "github:denful/den/main";
     devenv = {
-      url = "github:cachix/devenv";
+      url = "github:cachix/devenv/main";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
@@ -35,14 +35,6 @@
       flake = false;
     };
     import-tree.url = "github:denful/import-tree/main";
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix/main";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew/main";
       inputs.brew-src.follows = "brew-src";
@@ -70,23 +62,24 @@
         (inputs.import-tree ./modules)
       ];
       perSystem = _: {
-        devenv.modules = [
-          ({pkgs, ...}: {
-            packages = with pkgs; [
-              nixd
-              alejandra
-              statix
-              deadnix
-              jq
-              nh
-              hyperfine
-            ];
-          })
-        ];
         devenv.shells.default = {
           name = "nix-config";
+          cachix = {
+            enable = true;
+            pull = [
+              "devenv"
+              "nixpkgs"
+              "treefmt-nix"
+              "import-tree"
+              "nixvim"
+              "den"
+              "darwin"
+              "home-manager"
+              "flake-parts"
+              "cachix"
+            ];
+          };
           apple.sdk = null;
-          env.NIX_CONFIG_SHELL = "nix-config";
           treefmt = {
             enable = true;
             config = {

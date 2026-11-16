@@ -13,14 +13,28 @@
         "zen"
         "expo-orbit"
         "paper-design"
-        "helium-browser"
+        "google-chrome@canary"
         "linear"
         "t3-code@nightly"
         "codex"
+        "claude"
+        "webtorrent"
+        "claude-code@latest"
       ];
       brews = [
         "fx-agent"
         "hunk"
+        "tailscale"
+        "chafa"
+        "mole"
+        "dua-cli"
+        "httpie"
+        "inetutils"
+        "mosh"
+        "mdfried"
+        "jless"
+        "rm-improved"
+        "sd"
       ];
     };
     homeManager = _: {

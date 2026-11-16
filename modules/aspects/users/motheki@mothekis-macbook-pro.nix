@@ -21,7 +21,7 @@
           text = ''
             cd ${lib.escapeShellArg config.programs.nh.darwinFlake}
             nix flake update
-            nh darwin switch . -H ${lib.escapeShellArg host.name} --ask
+            nh darwin switch . -H ${lib.escapeShellArg host.name}
           '';
         })
       ];
