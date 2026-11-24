@@ -1,10 +1,9 @@
 # Shared VCS behavior and signing policy. Personal identities live in users/.
 _: {
-  den.aspects.features.version-control.homeManager = {pkgs, ...}: {
+  den.aspects.features.version-control.homeManager = _: {
     programs = {
       # The upstream node service is systemd-only. Keep the CLI available,
       # without pretending it starts a macOS background service.
-      radicle.enable = false;
       gh = {
         enable = true;
         settings = {
@@ -17,7 +16,6 @@ _: {
 
       git = {
         enable = true;
-        package = pkgs.gitFull;
         maintenance.enable = true;
         lfs.enable = true;
         ignores = [
@@ -95,7 +93,6 @@ _: {
         enable = true;
         enableDefaultConfig = false;
         settings."*" = {
-          IgnoreUnknown = "UseKeychain";
           AddKeysToAgent = "yes";
           UseKeychain = "yes";
         };

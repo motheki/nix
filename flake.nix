@@ -11,13 +11,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     den.url = "github:denful/den/main";
-    devenv = {
-      url = "github:cachix/devenv/main";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-      };
-    };
     flake-parts = {
       url = "github:hercules-ci/flake-parts/main";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -57,42 +50,8 @@
     flake-parts.lib.mkFlake {inherit inputs;} {
       imports = [
         inputs.den.flakeModule
-        inputs.devenv.flakeModule
         inputs.treefmt-nix.flakeModule
         (inputs.import-tree ./modules)
       ];
-      perSystem = _: {
-        devenv.shells.default = {
-          name = "nix-config";
-          cachix = {
-            enable = true;
-            pull = [
-              "devenv"
-              "nixpkgs"
-              "treefmt-nix"
-              "import-tree"
-              "nixvim"
-              "den"
-              "darwin"
-              "home-manager"
-              "flake-parts"
-              "cachix"
-            ];
-          };
-          apple.sdk = null;
-          treefmt = {
-            enable = true;
-            config = {
-              projectRootFile = "flake.nix";
-              programs = {
-                alejandra.enable = true;
-                deadnix.enable = true;
-                statix.enable = true;
-                mdformat.enable = true;
-              };
-            };
-          };
-        };
-      };
     };
 }

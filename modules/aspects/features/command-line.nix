@@ -12,7 +12,6 @@ _: {
       jq.enable = true;
       bottom.enable = true;
       lazydocker.enable = true;
-      pay-respects.enable = true;
       fzf.enable = true;
       ripgrep.enable = true;
       ripgrep-all.enable = true;
@@ -25,7 +24,6 @@ _: {
       };
       nix-index = {
         enable = true;
-        package = pkgs.nix-index-unwrapped;
       };
       skim = {
         enable = true;

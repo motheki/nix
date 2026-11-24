@@ -5,7 +5,7 @@
     programs.nixvim = {
       enable = true;
       enableMan = true;
-      version.enableNixpkgsReleaseCheck = true;
+      version.enableNixpkgsReleaseCheck = false;
       nixpkgs.useGlobalPackages = true;
       defaultEditor = true;
       viAlias = true;

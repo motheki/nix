@@ -4,10 +4,10 @@
     home.packages = with pkgs; [
       act3
       trash-cli
-      comma
       dogedns
       duf
       gftp
+      comma
       xcp
       grip-grab
       nix-diff

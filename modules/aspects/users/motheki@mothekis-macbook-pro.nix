@@ -22,6 +22,10 @@
             cd ${lib.escapeShellArg config.programs.nh.darwinFlake}
             nix flake update
             nh darwin switch . -H ${lib.escapeShellArg host.name}
+            nh clean all
+            brew cleanup --prune=all
+            bun update -g
+            bunx skills@latest update -g
           '';
         })
       ];
