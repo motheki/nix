@@ -116,6 +116,7 @@
         colorizer.enable = true;
         colorful-menu.enable = true;
         tv.enable = true;
+        fff.enable = true;
         faster.enable = true;
         gitblame.enable = true;
         lspkind.enable = true;

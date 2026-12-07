@@ -4,6 +4,7 @@
   den.aspects.features.applications = {
     darwin.homebrew = {
       taps = [
+        "dmtrKovalenko/fff"
         "oven-sh/bun"
       ];
       casks = [
@@ -40,7 +41,7 @@
         "rm-improved"
         "sd"
         "awscli"
-        # Fully qualified: homebrew-core also ships a bun formula.
+        "dmtrKovalenko/fff/fff-mcp"
         "oven-sh/bun/bun"
         "cocoapods"
         "docker"
