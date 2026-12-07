@@ -1,5 +1,5 @@
-# General-purpose terminal programs. Development toolchains and interactive
-# shell behavior are kept in their own profiles.
+# General-purpose terminal programs. Development toolchains live with the
+# applications; interactive shell behavior is kept in its own profile.
 _: {
   den.aspects.features.command-line.homeManager = {pkgs, ...}: {
     fonts.fontconfig.enable = true;

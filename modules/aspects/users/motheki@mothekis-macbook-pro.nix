@@ -21,6 +21,13 @@
           text = ''
             cd ${lib.escapeShellArg config.programs.nh.darwinFlake}
             nix flake update
+            # Lock-pinned taps follow the flake; taps cloned by brew are pulled here.
+            for tap in $(brew tap); do
+              tap=$(brew --repository "$tap")
+              if [[ -d $tap/.git ]]; then
+                git -C "$tap" pull --ff-only --quiet
+              fi
+            done
             nh darwin switch . -H ${lib.escapeShellArg host.name}
             nh clean all
             brew cleanup --prune=all

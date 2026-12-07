@@ -4,7 +4,6 @@
     workstation.includes = with den.aspects.features; [
       applications
       command-line
-      development
       fonts
       media
       shell
