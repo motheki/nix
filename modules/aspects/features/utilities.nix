@@ -7,7 +7,6 @@
       dogedns
       duf
       gftp
-      comma
       xcp
       grip-grab
       nix-diff

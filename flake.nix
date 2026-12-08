@@ -32,6 +32,10 @@
       url = "github:zhaofengli/nix-homebrew/main";
       inputs.brew-src.follows = "brew-src";
     };
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/master";
     nixvim = {
       url = "github:nix-community/nixvim/main";

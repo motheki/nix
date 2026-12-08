@@ -1,7 +1,11 @@
 # General-purpose terminal programs. Development toolchains live with the
 # applications; interactive shell behavior is kept in its own profile.
-_: {
+{inputs, ...}: {
   den.aspects.features.command-line.homeManager = {pkgs, ...}: {
+    # A weekly prebuilt nix-index database, so `nix-locate`, the
+    # command-not-found hook and comma never index nixpkgs locally.
+    imports = [inputs.nix-index-database.homeModules.nix-index];
+
     fonts.fontconfig.enable = true;
     services.pueue.enable = true;
 
@@ -22,9 +26,8 @@ _: {
       television = {
         enable = true;
       };
-      nix-index = {
-        enable = true;
-      };
+      nix-index.enable = true;
+      nix-index-database.comma.enable = true;
       skim = {
         enable = true;
         enableZshIntegration = false;

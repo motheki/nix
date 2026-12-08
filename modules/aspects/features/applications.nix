@@ -21,7 +21,6 @@
         "ardia"
         "t3-code@nightly"
         "claude"
-        "webtorrent"
         "claude-code@latest"
         "android-commandlinetools"
         "android-studio"
