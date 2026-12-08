@@ -93,6 +93,7 @@ _: {
         enable = true;
         enableDefaultConfig = false;
         settings."*" = {
+          IgnoreUnknown = "UseKeychain";
           AddKeysToAgent = "yes";
           UseKeychain = "yes";
         };
