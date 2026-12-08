@@ -36,7 +36,6 @@
           '';
         })
       ];
-      home.shellAliases.bg = "batgrep";
       programs.yt-dlp.settings.paths = "/Volumes/mothekis_drive/videos/youtube";
     };
   };

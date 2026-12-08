@@ -92,8 +92,8 @@ _: {
       ssh = {
         enable = true;
         enableDefaultConfig = false;
+        # The system (Apple) client: it reads key passphrases from the Keychain.
         settings."*" = {
-          IgnoreUnknown = "UseKeychain";
           AddKeysToAgent = "yes";
           UseKeychain = "yes";
         };
