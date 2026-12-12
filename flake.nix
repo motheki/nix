@@ -20,7 +20,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Homebrew and its taps, pinned in flake.lock (see darwin/homebrew.nix).
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
     homebrew-core = {
       url = "github:Homebrew/homebrew-core";
@@ -28,6 +27,10 @@
     };
     homebrew-cask = {
       url = "github:Homebrew/homebrew-cask";
+      flake = false;
+    };
+    homebrew-anomalyco = {
+      url = "github:anomalyco/homebrew-tap";
       flake = false;
     };
     homebrew-bun = {

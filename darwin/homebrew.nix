@@ -16,6 +16,7 @@
     taps = {
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
+      "anomalyco/homebrew-tap" = inputs.homebrew-anomalyco;
       "dmtrkovalenko/homebrew-fff" = inputs.homebrew-fff;
       "olliejudge/homebrew-tap" = inputs.homebrew-olliejudge;
       "oven-sh/homebrew-bun" = inputs.homebrew-bun;
@@ -31,13 +32,21 @@
     taps = builtins.attrNames config.nix-homebrew.taps;
     onActivation = {
       upgrade = true;
+      # Anything not listed below is uninstalled.
       cleanup = "zap";
     };
     greedyCasks = true;
     caskArgs.appdir = "/Applications";
+
+    # A formula from a third-party tap is written `user/tap/formula`, which
+    # also grants it the trust Homebrew requires outside the official taps.
     brews = [
+      "anomalyco/tap/bawk"
+      "anomalyco/tap/bdu"
+      "anomalyco/tap/bfd"
+      "anomalyco/tap/bgrep"
+      "anomalyco/tap/bjq"
       "awscli"
-      "bgrep"
       "chafa"
       "cocoapods"
       "dmtrkovalenko/fff/fff-mcp"
