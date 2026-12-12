@@ -5,8 +5,6 @@
   pkgs,
   ...
 }: {
-  # A weekly prebuilt nix-index database, so `nix-locate`, the
-  # command-not-found hook and comma never index nixpkgs locally.
   imports = [inputs.nix-index-database.homeModules.nix-index];
 
   home = {
@@ -25,7 +23,6 @@
       xcp
       yq-go
     ];
-    # Updates every flake input, Homebrew and its taps included, then switches.
     shellAliases.rebuild = "nh darwin switch --update";
   };
 
@@ -81,7 +78,6 @@
 
     skim = {
       enable = true;
-      enableZshIntegration = false;
     };
 
     tealdeer = {
