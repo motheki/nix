@@ -44,16 +44,12 @@ in {
   };
 
   nix = {
-    # nix-darwin defaults to nixVersions.stable, which can lag upstream releases.
     package = pkgs.nixVersions.latest;
-    # Flake-only: drop nix-darwin's legacy root-channel entry.
     nixPath = lib.mkForce ["nixpkgs=flake:nixpkgs"];
     settings = {
-      # auto-allocate-uids is needed by this installation's dynamic build users.
       experimental-features = ["nix-command" "flakes" "auto-allocate-uids"];
       always-allow-substitutes = true;
       auto-optimise-store = false;
-      # The user already has sudo, and Nix trust is root-equivalent.
       extra-trusted-users = [user];
       extra-substituters = [
         "https://cache.numtide.com"

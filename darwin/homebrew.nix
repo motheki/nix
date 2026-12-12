@@ -10,10 +10,8 @@
 
   nix-homebrew = {
     enable = true;
-    # Also keep the Intel prefix (/usr/local) for Rosetta.
     enableRosetta = true;
     user = config.system.primaryUser;
-    # Taps come only from the inputs below; `brew tap` and `brew update` are off.
     mutableTaps = false;
     taps = {
       "homebrew/homebrew-core" = inputs.homebrew-core;
@@ -33,14 +31,10 @@
     taps = builtins.attrNames config.nix-homebrew.taps;
     onActivation = {
       upgrade = true;
-      # Anything not listed below is uninstalled.
       cleanup = "zap";
     };
     greedyCasks = true;
     caskArgs.appdir = "/Applications";
-
-    # A formula from a third-party tap is written `user/tap/formula`, which
-    # also grants it the trust Homebrew requires outside the official taps.
     brews = [
       "awscli"
       "bgrep"
