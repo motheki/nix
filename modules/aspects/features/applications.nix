@@ -1,14 +1,16 @@
 # Desktop software and development toolchains have exactly one owner: Nix
 # packages or Homebrew. Home Manager owns their session configuration.
-{
+{inputs, ...}: {
   den.aspects.features.applications = {
+    # Third-party taps are lock-pinned flake inputs. Keys are the lowercase
+    # `user/homebrew-repo` directory brew looks up under Library/Taps.
+    darwin.nix-homebrew.taps = {
+      "anomalyco/homebrew-tap" = inputs.homebrew-anomalyco;
+      "dmtrkovalenko/homebrew-fff" = inputs.homebrew-fff;
+      "olliejudge/homebrew-tap" = inputs.homebrew-olliejudge;
+      "oven-sh/homebrew-bun" = inputs.homebrew-bun;
+    };
     darwin.homebrew = {
-      taps = [
-        "dmtrKovalenko/fff"
-        "oven-sh/bun"
-        "olliejudge/tap"
-        "anomalyco/tap"
-      ];
       casks = [
         "steam"
         "vorssaint"

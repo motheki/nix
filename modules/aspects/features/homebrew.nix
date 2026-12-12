@@ -1,5 +1,5 @@
-# Homebrew itself and the core and cask taps are lock-pinned; other taps are
-# cloned by brew. Application updates are explicit.
+# Homebrew itself and every tap are lock-pinned flake inputs; `brew tap` is
+# unavailable. Application updates are explicit.
 {inputs, ...}: let
   brewVersion = "7.0.10";
 in {
@@ -27,24 +27,23 @@ in {
         };
       enableZshIntegration = false;
       user = config.system.primaryUser;
-      mutableTaps = true;
+      mutableTaps = false;
       taps = {
         "homebrew/homebrew-core" = inputs.homebrew-core;
         "homebrew/homebrew-cask" = inputs.homebrew-cask;
       };
     };
 
-    # nix-homebrew creates Taps as root, and immutable taps leave a store symlink
-    # behind. `brew tap` needs a directory its user can write to.
-    system.activationScripts.setup-homebrew.text = lib.mkIf cfg.mutableTaps (lib.mkBefore (
+    # nix-homebrew links Taps into the store and refuses to replace the
+    # directory that mutable taps leave behind.
+    system.activationScripts.setup-homebrew.text = lib.mkIf (!cfg.mutableTaps) (lib.mkBefore (
       lib.concatMapStrings (prefix: let
         taps = lib.escapeShellArg "${prefix.library}/Taps";
       in
         lib.optionalString prefix.enable ''
-          if [[ -L ${taps} ]]; then
-            rm ${taps}
+          if [[ -d ${taps} && ! -L ${taps} ]]; then
+            rm -rf ${taps}
           fi
-          /usr/bin/install -d -o ${lib.escapeShellArg cfg.user} -g ${lib.escapeShellArg cfg.group} ${taps}
         '') (builtins.attrValues cfg.prefixes)
     ));
 
@@ -84,7 +83,7 @@ in {
         brewfile = false;
       };
       onActivation = {
-        # brew update cannot run against the pinned taps; rebuild refreshes clones.
+        # brew update cannot run against the pinned taps; nix flake update moves them.
         autoUpdate = false;
         upgrade = true;
         cleanup = "uninstall";

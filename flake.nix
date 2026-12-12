@@ -19,12 +19,28 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    homebrew-anomalyco = {
+      url = "github:anomalyco/homebrew-tap";
+      flake = false;
+    };
+    homebrew-bun = {
+      url = "github:oven-sh/homebrew-bun";
+      flake = false;
+    };
     homebrew-cask = {
       url = "github:Homebrew/homebrew-cask";
       flake = false;
     };
     homebrew-core = {
       url = "github:Homebrew/homebrew-core";
+      flake = false;
+    };
+    homebrew-fff = {
+      url = "github:dmtrKovalenko/homebrew-fff";
+      flake = false;
+    };
+    homebrew-olliejudge = {
+      url = "github:olliejudge/homebrew-tap";
       flake = false;
     };
     import-tree.url = "github:denful/import-tree";
